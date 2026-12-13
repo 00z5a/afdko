@@ -1,0 +1,5 @@
+# An unmarked glyph after a mark-to-mark rule is an error.
+markClass [acute grave] <anchor 150 -10> @TOP_MARKS;
+feature test {
+    position mark dieresis <anchor 250 450> mark @TOP_MARKS e;
+} test;

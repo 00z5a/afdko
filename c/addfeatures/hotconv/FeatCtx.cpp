@@ -2260,14 +2260,14 @@ void FeatCtx::addPos(GPat::SP targ, int type, bool enumerate) {
         /* These nodes are recycled in GPOS.c */
     } else if (type == GPOSMarkToBase) {
         addBaseClass(targ, kDEFAULT_BASECLASS_NAME);
-        if (!targ->has_marked && (!targ->classes[0].basenode || targ->patternLen() > 2)) {
+        if (!targ->has_marked && (!targ->classes[0].basenode || targ->patternLen() > 1)) {
             featMsg(sERROR, "This statement has contextual glyphs around the base-to-mark statement, but no glyphs are marked as part of the input sequence. Skipping rule.");
         }
         addGPOS(GPOSMarkToBase, std::move(targ));
         /* These nodes are recycled in GPOS.c */
     } else if (type == GPOSMarkToLigature) {
         addBaseClass(targ, kDEFAULT_LIGATURECLASS_NAME);
-        if (!targ->has_marked && (!targ->classes[0].basenode || targ->patternLen() > 2)) {
+        if (!targ->has_marked && (!targ->classes[0].basenode || targ->patternLen() > 1)) {
             featMsg(sERROR, "This statement has contextual glyphs around the ligature statement, but no glyphs are marked as part of the input sequence. Skipping rule.");
         }
 
@@ -2286,7 +2286,7 @@ void FeatCtx::addPos(GPat::SP targ, int type, bool enumerate) {
         /* These nodes are recycled in GPOS.c */
     } else if (type == GPOSMarkToMark) {
         addBaseClass(targ, kDEFAULT_MARKCLASS_NAME);
-        if (!targ->has_marked && (!targ->classes[0].basenode || targ->patternLen() > 2)) {
+        if (!targ->has_marked && (!targ->classes[0].basenode || targ->patternLen() > 1)) {
             featMsg(sERROR, "This statement has contextual glyphs around the mark-to-mark statement, but no glyphs are marked as part of the input sequence. Skipping rule.");
         }
         addGPOS(GPOSMarkToMark, std::move(targ));
