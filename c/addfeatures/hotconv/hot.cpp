@@ -1061,10 +1061,11 @@ static bool prepMacName(std::string &s, const char *src) {
         int hexdig = 0; /* Converted hex digit (suppress optimizer warning) */
         int cls;      /* Character cls */
         int actn;       /* Action flags */
-        int c = *src++;
+        /* Plain char is unsigned on some platforms, e.g. Linux aarch64. */
+        int c = static_cast<unsigned char>(*src++);
 
         /* Direct UTF-8 input is not supported. */
-        if (c < 0)
+        if (c >= 0x80)
             return false;
 
         switch (c) {
