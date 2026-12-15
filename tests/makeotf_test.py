@@ -715,6 +715,23 @@ def test_check_psname_in_fmndb_bug1171(explicit_fmndb):
                    '-r', r'^\s+Version.*;addfeatures *'])
 
 
+def test_mac_full_name_for_all_family_names_bug1544():
+    """
+    The Mac Full name (name ID 4) is derived for every Mac family name,
+    not only for the first one.
+    """
+    input_path = get_input_path('bug1171/font.ufo')
+    fmndb_path = get_input_path('bug1544/FontMenuNameDB')
+    expected_ttx = get_expected_path('bug1544.ttx')
+    actual_path = get_temp_file_path()
+    runner(CMD + ['-o', 'f', f'_{input_path}', 'o', f'_{actual_path}',
+                  'mf', f'_{fmndb_path}'])
+    actual_ttx = generate_ttx_dump(actual_path, ['name'])
+    assert differ([expected_ttx, actual_ttx,
+                   '-s', '<ttFont sfntVersion',
+                   '-r', r'^\s+Version.*;addfeatures *'])
+
+
 libplist_warn = (b"Unable to open "
                  b"lib.plist in source UFO font.")
 

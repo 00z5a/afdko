@@ -402,9 +402,13 @@ int nameFill(hotCtx g) {
         matchrecs.clear();
         for (auto nrp : mv)
             matchrecs.emplace_back(nrp->platspecId, nrp->languageId, nrp->content);
+        // Only derive the names if the user did not give any. This is checked once,
+        // since the first derived name would otherwise stop the loop for all the other
+        // family names.
+        const bool noMacFull = nam->noName(nam_name::NAME_MAC_PLATFORM, nam_name::MATCH_ANY,
+                                           nam_name::MATCH_ANY, nam_name::NAME_ID_FULL, true);
         for (auto &[platspec, language, family] : matchrecs) {
-            if (!nam->noName(nam_name::NAME_MAC_PLATFORM, nam_name::MATCH_ANY,
-                             nam_name::MATCH_ANY, nam_name::NAME_ID_FULL, true))
+            if (!noMacFull)
                 break;
             auto subfamily = nam->getName(nam_name::NAME_MAC_PLATFORM, platspec, language, subFamId);
             if (!doOTSpecName4 && subfamily.empty())

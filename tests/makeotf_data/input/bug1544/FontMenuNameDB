@@ -1,0 +1,7 @@
+[abc-def]
+	f=1,1,11,\96\bc\8f\cc
+	s=1,1,11,Light
+	f=1,2,19,\ab\ab
+	s=1,2,19,Light
+	f=abc
+	s=def
